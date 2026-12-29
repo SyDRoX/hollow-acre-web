@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hollow Acre</title>
+<meta name="description" content="A short first-person horror game: a graveyard, a chapel, a crypt and the Bellwarden beneath.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23080b0e'/><path d='M8 1.5c2 2.6 2.4 4 0 6-2.4-2-2-3.4 0-6z' fill='%23f58b2c'/><rect x='6' y='8' width='4' height='7' fill='%23dccda4'/></svg>">
+<style>
+html,body{margin:0;height:100%;background:#050709;overflow:hidden;color:#d9cfb4;font:18px/1.5 Georgia,"Times New Roman",serif}
+canvas{position:absolute;inset:0;margin:auto;display:block;outline:none}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 60%,#17130e,#050709 65%);transition:opacity .6s}
+#cover.gone{opacity:0;pointer-events:none}
+h1{font-weight:400;font-size:clamp(44px,9vw,110px);letter-spacing:.04em;margin:0 0 .3em;color:#e6dcc0}
+h1 span{color:#c8461c}
+#bar{width:min(420px,70vw);height:3px;background:#2a241c}
+#fill{height:100%;width:0;background:#e8842c;box-shadow:0 0 14px #e8842c;transition:width .15s}
+#word{margin-top:1.1em;min-height:3em;max-width:34em;padding:0 1em;white-space:pre-line}
+#begin{display:none;margin-top:.4em;padding:.55em 1.6em;font:inherit;font-size:22px;color:#f0e4c4;background:none;border:1px solid #c8461c;cursor:pointer}
+#begin:hover,#begin:focus-visible{background:#c8461c33;outline:none}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Hollow Acre, a first-person game"></canvas>
+<div id="cover"><h1>Hollow <span>Acre</span></h1><div id="bar"><div id="fill"></div></div><div id="word" role="status">Lighting the candles</div><button id="begin">Begin</button></div>
+<script src="hollow.js"></script>
+</body>
+</html>
