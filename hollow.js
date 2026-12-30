@@ -294,6 +294,7 @@ async function page() {
     if (!gl) { state.trouble = "no webgl2"; stop("Hollow Acre needs WebGL2, which this browser does not offer.\nTry a current Chrome, Edge or Firefox with hardware acceleration switched on."); return; }
     view.addEventListener("webglcontextlost", event => { event.preventDefault(); state.trouble = "context lost"; stop("The graphics card stopped answering. Reload the page to start again."); });
 
+    const rig = fetch("vilewing.rig").then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
     const answer = await fetch("hollow.wasm");
     if (!answer.ok) throw Error("The game file did not arrive (" + answer.status + ").");
     const module = await WebAssembly.compile(await answer.arrayBuffer());
@@ -329,6 +330,14 @@ async function page() {
     for (const p of parts) lend(p.parts, (at, n) => game.hollow_give(desk, p.words, p.indices, at, n));
     parts.length = 0;
     game.hollow_open(desk, query.has("full") ? 0 : 1, demo, query.has("arena") ? 1 : 0);
+    // Without its file the game still runs: Gravewings stand in for the Vilewing.
+    const model = await rig;
+    if (model) lend(new Uint32Array(model), (at, n) => {
+      const good = game.blood_alloc(16, 16) >>> 0;
+      game.hollow_dress(desk, at, n, good, 1);
+      state.rig = new Uint32Array(game.memory.buffer, good, 1)[0] === 1;
+      game.blood_free(good, 16, 16);
+    });
     say(1, "");
     run(game, desk, renderer, view, cover, el, demo, state);
   } catch (error) {
